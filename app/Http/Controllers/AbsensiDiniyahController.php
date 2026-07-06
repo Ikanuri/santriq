@@ -50,13 +50,16 @@ class AbsensiDiniyahController extends Controller
             'jml_izin.min' => 'Jumlah Izin tidak boleh kurang dari 0',
             'jml_hadir.min' => 'Jumlah Hadir tidak boleh kurang dari 0',
         ]);
+        $tahunAktif = TahunAkademik::where('status', true)->first();
+        if (! $tahunAktif) {
+            return redirect()->back()->with('error', 'Tidak ada tahun akademik yang aktif. Aktifkan tahun akademik terlebih dahulu.');
+        }
         try {
-            $validasi['tahun_akademik_id'] = TahunAkademik::where('status', 'aktif')->first()->id;
+            $validasi['tahun_akademik_id'] = $tahunAktif->id;
             $validasi['departemen'] = 'Diniyah';
             $this->model->create($validasi);
             return redirect()->back()->with('success', 'Data berhasil ditambahkan');
         } catch (\Throwable $th) {
-            dd($th->getMessage());
             return redirect()->back()->with('error', 'Data gagal ditambahkan');
         }
     }

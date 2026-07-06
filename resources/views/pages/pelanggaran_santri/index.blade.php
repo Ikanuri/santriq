@@ -64,6 +64,16 @@
                                         @enderror
                                     </div>
                                     <div class="form-group mt-2">
+                                        <label for="tanggal">Tanggal Kejadian</label>
+                                        <input type="date"
+                                            class="form-control @error('tanggal') is-invalid @enderror" id="tanggal"
+                                            name="tanggal" value="{{ old('tanggal', now()->format('Y-m-d')) }}"
+                                            required>
+                                        @error('tanggal')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group mt-2">
                                         <button type="submit" class="btn btn-primary">Simpan</button>
                                     </div>
                                 </form>
@@ -80,6 +90,8 @@
                                     <th class="text-center">Nama Santri</th>
                                     <th class="text-center">Pelanggaran</th>
                                     <th class="text-center">Jumlah</th>
+                                    <th class="text-center">Poin</th>
+                                    <th class="text-center">Tanggal</th>
                                     <th class="text-center">Kamar</th>
                                     <th class="text-center">Aksi</th>
                                 </tr>
@@ -91,6 +103,11 @@
                                         <td class="text-center">{{ $plgSantri->santri->nama }}</td>
                                         <td class="text-center">{{ $plgSantri->pelanggaran->nama }}</td>
                                         <td class="text-center">{{ $plgSantri->jumlah }}</td>
+                                        <td class="text-center">{{ $plgSantri->jumlah * $plgSantri->pelanggaran->poin }}
+                                        </td>
+                                        <td class="text-center">
+                                            {{ $plgSantri->tanggal?->format('d-m-Y') }}
+                                        </td>
                                         <td class="text-center">
                                             {{ $plgSantri->santri->kamar->rayon->nama . '-' . $plgSantri->santri->nomor_kamar }}
                                         </td>
@@ -169,6 +186,17 @@
                                                         id="jumlah" name="jumlah" min="1"
                                                         value="{{ old('jumlah') ?? $plgSantri->jumlah }}" required>
                                                     @error('jumlah')
+                                                        <div class="invalid-feedback">{{ $message }}</div>
+                                                    @enderror
+                                                </div>
+                                                <div class="form-group mt-2">
+                                                    <label for="tanggal">Tanggal Kejadian</label>
+                                                    <input type="date"
+                                                        class="form-control @error('tanggal') is-invalid @enderror"
+                                                        id="tanggal" name="tanggal"
+                                                        value="{{ old('tanggal') ?? $plgSantri->tanggal?->format('Y-m-d') }}"
+                                                        required>
+                                                    @error('tanggal')
                                                         <div class="invalid-feedback">{{ $message }}</div>
                                                     @enderror
                                                 </div>

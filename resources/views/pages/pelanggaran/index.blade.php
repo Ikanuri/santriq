@@ -29,6 +29,15 @@
                                         @enderror
                                     </div>
                                     <div class="form-group mt-2">
+                                        <label for="poin">Poin</label>
+                                        <input type="number" min="1"
+                                            class="form-control @error('poin') is-invalid @enderror" id="poin"
+                                            name="poin" value="{{ old('poin', 1) }}" required>
+                                        @error('poin')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group mt-2">
                                         <button type="submit" class="btn btn-primary">Simpan</button>
                                     </div>
                                 </form>
@@ -43,6 +52,7 @@
                                 <tr>
                                     <th class="text-center">#</th>
                                     <th class="text-center">Nama</th>
+                                    <th class="text-center">Poin</th>
                                     <th class="text-center">Aksi</th>
                                 </tr>
                             </thead>
@@ -51,6 +61,7 @@
                                     <tr>
                                         <td class="text-center">{{ $loop->iteration }}</td>
                                         <td class="text-center">{{ $pl->nama }}</td>
+                                        <td class="text-center">{{ $pl->poin }}</td>
                                         <td class="text-center">
                                             <a href="javascript:;" role="button" class="btn btn-warning"
                                                 data-bs-toggle="modal"
@@ -86,6 +97,16 @@
                                                         id="nama" name="nama"
                                                         value="{{ old('nama') ?? $pl->nama }}" required>
                                                     @error('nama')
+                                                        <div class="invalid-feedback">{{ $message }}</div>
+                                                    @enderror
+                                                </div>
+                                                <div class="form-group mt-2">
+                                                    <label for="poin">Poin</label>
+                                                    <input type="number" min="1"
+                                                        class="form-control @error('poin') is-invalid @enderror"
+                                                        id="poin" name="poin"
+                                                        value="{{ old('poin') ?? $pl->poin }}" required>
+                                                    @error('poin')
                                                         <div class="invalid-feedback">{{ $message }}</div>
                                                     @enderror
                                                 </div>

@@ -36,6 +36,7 @@ class PelanggaranSantriController extends Controller
             'santri_id' => 'required|exists:santris,id',
             'pelanggaran_id' => 'required|exists:pelanggarans,id',
             'jumlah' => 'required|integer|min:1',
+            'tanggal' => 'required|date',
         ], [
             'santri_id.required' => 'Santri tidak boleh kosong',
             'santri_id.exists' => 'Santri tidak valid',
@@ -44,6 +45,8 @@ class PelanggaranSantriController extends Controller
             'jumlah.required' => 'Jumlah tidak boleh kosong',
             'jumlah.integer' => 'Jumlah harus berupa angka',
             'jumlah.min' => 'Jumlah harus minimal 1',
+            'tanggal.required' => 'Tanggal tidak boleh kosong',
+            'tanggal.date' => 'Tanggal tidak valid',
         ]);
         try {
             $this->model->create($validasi);
@@ -62,6 +65,7 @@ class PelanggaranSantriController extends Controller
             'santri_id' => 'required|exists:santris,id',
             'pelanggaran_id' => 'required|exists:pelanggarans,id',
             'jumlah' => 'required|integer|min:1',
+            'tanggal' => 'required|date',
         ], [
             'santri_id.required' => 'Santri tidak boleh kosong',
             'santri_id.exists' => 'Santri tidak valid',
@@ -70,6 +74,8 @@ class PelanggaranSantriController extends Controller
             'jumlah.required' => 'Jumlah tidak boleh kosong',
             'jumlah.integer' => 'Jumlah harus berupa angka',
             'jumlah.min' => 'Jumlah harus minimal 1',
+            'tanggal.required' => 'Tanggal tidak boleh kosong',
+            'tanggal.date' => 'Tanggal tidak valid',
         ]);
         try {
             $pelanggaranSantri->update($validasi);

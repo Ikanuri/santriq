@@ -107,7 +107,6 @@ class TahunAkademikController extends Controller
             ]);
             return redirect()->back()->with('success', 'Tahun Akademik berhasil diaktifkan');
         } catch (\Throwable $th) {
-            dd($th->getMessage());
             return redirect()->back()->with('error', 'Tahun Akademik gagal diaktifkan');
         }
     }

@@ -9,6 +9,9 @@ class PelanggaranSantri extends Model
 {
     use HasFactory;
     protected $guarded = ['id'];
+    protected $casts = [
+        'tanggal' => 'date',
+    ];
     public function santri()
     {
         return $this->belongsTo(Santri::class);

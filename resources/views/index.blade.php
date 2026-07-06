@@ -163,8 +163,9 @@
                                         </p>
                                     </div>
                                     <div class="flex-shrink-0">
-                                        <h5 class="font-size-14 mb-0 text-truncate w-xs bg-light p-2 rounded text-center">
-                                            {{ $item->jumlah }}
+                                        <h5 class="font-size-14 mb-0 text-truncate w-xs bg-light p-2 rounded text-center"
+                                            title="Total poin pelanggaran">
+                                            {{ $item->total_poin }} poin
                                         </h5>
                                     </div>
                                 </div>

@@ -57,9 +57,10 @@ class HomeController extends Controller
     }
     public function topSantriPelanggar()
     {
-        $pelanggaran = PelanggaranSantri::selectRaw('SUM(jumlah) as jumlah, santri_id')
-            ->groupBy('santri_id')
-            ->orderBy('jumlah', 'desc')
+        $pelanggaran = PelanggaranSantri::join('pelanggarans', 'pelanggarans.id', '=', 'pelanggaran_santris.pelanggaran_id')
+            ->selectRaw('SUM(pelanggaran_santris.jumlah * pelanggarans.poin) as total_poin, pelanggaran_santris.santri_id')
+            ->groupBy('pelanggaran_santris.santri_id')
+            ->orderByDesc('total_poin')
             ->limit(5)
             ->with('santri')
             ->get();

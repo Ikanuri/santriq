@@ -29,10 +29,14 @@ class PelanggaranController extends Controller
     {
         $validated = $request->validate([
             'nama' => 'required|string|min:5',
+            'poin' => 'required|integer|min:1',
         ], [
             'nama.required' => 'Nama harus diisi',
             'nama.string' => 'Nama harus berupa huruf',
             'nama.min' => 'Nama minimal 5 karakter',
+            'poin.required' => 'Poin harus diisi',
+            'poin.integer' => 'Poin harus berupa angka',
+            'poin.min' => 'Poin minimal 1',
         ]);
         try {
             $this->model->create($validated);
@@ -54,11 +58,15 @@ class PelanggaranController extends Controller
                 'min:5',
                 Rule::unique('pelanggarans', 'nama')->ignoreModel(Pelanggaran::findOrFail($pelanggaran->id)),
             ],
+            'poin' => 'required|integer|min:1',
         ], [
             'nama.required' => 'Nama harus diisi',
             'nama.string' => 'Nama harus berupa huruf',
             'nama.min' => 'Nama minimal 5 karakter',
             'nama.unique' => 'Nama sudah digunakan',
+            'poin.required' => 'Poin harus diisi',
+            'poin.integer' => 'Poin harus berupa angka',
+            'poin.min' => 'Poin minimal 1',
         ]);
         try {
             $pelanggaran->update($validated);

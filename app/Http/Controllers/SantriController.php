@@ -30,7 +30,7 @@ class SantriController extends Controller
     {
         $validated = $request->validate([
             'kamar_id' => 'required|exists:App\Models\Kamar,id',
-            'nomor_kamar' => 'required|numeric',
+            'nomor_kamar' => ['required', 'numeric', 'min:1', $this->nomorKamarRule($request)],
             'nama' => 'required|string|min:5',
             'alamat' => 'required|string',
             'tempat_lahir' => 'required|string',
@@ -54,9 +54,21 @@ class SantriController extends Controller
             $this->model->create($validated);
             return redirect()->back()->with('success', 'Santri berhasil ditambahkan');
         } catch (\Throwable $th) {
-            dd($th->getMessage());
             return redirect()->back()->with('error', 'Santri gagal ditambahkan');
         }
+    }
+
+    /**
+     * Nomor kamar tidak boleh melebihi jumlah_kamar milik rayon/kamar yang dipilih.
+     */
+    private function nomorKamarRule(Request $request)
+    {
+        return function (string $attribute, $value, \Closure $fail) use ($request) {
+            $kamar = Kamar::find($request->input('kamar_id'));
+            if ($kamar && (int) $value > (int) $kamar->jumlah_kamar) {
+                $fail("Nomor kamar tidak boleh melebihi jumlah kamar ({$kamar->jumlah_kamar}) pada rayon tersebut.");
+            }
+        };
     }
 
     /**
@@ -66,7 +78,7 @@ class SantriController extends Controller
     {
         $validated = $request->validate([
             'kamar_id' => 'required|exists:App\Models\Kamar,id',
-            'nomor_kamar' => 'required|numeric',
+            'nomor_kamar' => ['required', 'numeric', 'min:1', $this->nomorKamarRule($request)],
             'nama' => 'required|string|min:5',
             'alamat' => 'required|string',
             'tempat_lahir' => 'required|string',
