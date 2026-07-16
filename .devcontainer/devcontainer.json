@@ -1,0 +1,19 @@
+{
+    "name": "SantriQ (Laravel)",
+    "image": "mcr.microsoft.com/devcontainers/php:8.2",
+    "forwardPorts": [8000],
+    "portsAttributes": {
+        "8000": {
+            "label": "SantriQ App",
+            "onAutoForward": "openBrowser"
+        }
+    },
+    "postCreateCommand": "bash .devcontainer/setup.sh",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "bmewburn.vscode-intelephense-client"
+            ]
+        }
+    }
+}
