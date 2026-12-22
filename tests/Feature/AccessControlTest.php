@@ -41,6 +41,14 @@ class AccessControlTest extends TestCase
         }
     }
 
+    #[DataProvider('roles')]
+    public function test_master_menu_heading_is_only_shown_to_pusat(string $role, array $allowed): void
+    {
+        $response = $this->actingAs(User::factory()->create(['role' => $role]))->get('/home');
+
+        $role === 'pusat' ? $response->assertSee('t-master') : $response->assertDontSee('t-master');
+    }
+
     public function test_non_admin_cannot_create_users(): void
     {
         $this->actingAs(User::factory()->create(['role' => 'pengajian']))

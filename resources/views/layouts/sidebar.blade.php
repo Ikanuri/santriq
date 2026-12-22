@@ -39,8 +39,8 @@
                     </a>
                 </li>
 
-                <li class="menu-title" data-key="t-master">Master</li>
                 @if (Auth::user()->role == 'pusat')
+                    <li class="menu-title" data-key="t-master">Master</li>
                     <li>
                         <a href="{{ route('rayon-kamar.index') }}">
                             <i class="bx bx-calendar-event icon nav-icon"></i>
