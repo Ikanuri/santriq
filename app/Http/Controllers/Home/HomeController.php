@@ -26,18 +26,11 @@ class HomeController extends Controller
     }
     public function pelanggaranBulanan()
     {
-        // $table->foreignIdFor(Santri::class)->constrained()->cascadeOnDelete();
-        // $table->foreignIdFor(Pelanggaran::class)->constrained()->cascadeOnDelete();
-        // $table->integer('jumlah');
-        // ambil data jumlah pelanggaran santri dari column jumlah dari table pelanggaran_santris 
-        $pelanggaran = PelanggaranSantri::selectRaw('SUM(jumlah) as jumlah, MONTH(created_at) as bulan')
-            ->groupBy('bulan')
-            ->get();
-        $hasil = [];
-        // Isi array dengan data dari query
-        foreach ($pelanggaran as $item) {
-            $hasil[$item->bulan] = $item->jumlah;
-        }
+        // Dijumlahkan di PHP agar tidak bergantung pada fungsi tanggal milik database tertentu.
+        $hasil = PelanggaranSantri::get(['jumlah', 'created_at'])
+            ->groupBy(fn ($item) => $item->created_at->month)
+            ->map(fn ($items) => (int) $items->sum('jumlah'))
+            ->all();
         for ($bulan = 1; $bulan <= 12; $bulan++) {
             if (!isset($hasil[$bulan])) {
                 $hasil[$bulan] = 0;

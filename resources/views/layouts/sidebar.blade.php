@@ -81,7 +81,7 @@
 
                 {{-- applications --}}
                 <li class="menu-title" data-key="t-applications">Applications</li>
-                @if (Auth::user()->role == 'diniyah' || Auth::user()->role == 'pusat' || Auth::user()->role == 'kantib')
+                @if (Auth::user()->role == 'diniyah' || Auth::user()->role == 'pusat' || Auth::user()->role == 'kamtib')
                     <li>
                         <a href="{{ route('absensi.diniyah.index') }}">
                             <i class="bx bx-notepad icon nav-icon"></i>
@@ -89,7 +89,7 @@
                         </a>
                     </li>
                 @endif
-                @if (Auth::user()->role == 'pengajian' || Auth::user()->role == 'pusat' || Auth::user()->role == 'kantib')
+                @if (Auth::user()->role == 'pengajian' || Auth::user()->role == 'pusat' || Auth::user()->role == 'kamtib')
                     <li>
                         <a href="{{ route('absensi.pengajian.index') }}">
                             <i class="bx bxs-notepad icon nav-icon"></i>
@@ -97,7 +97,7 @@
                         </a>
                     </li>
                 @endif
-                @if (Auth::user()->role == 'kantib' || Auth::user()->role == 'pusat')
+                @if (Auth::user()->role == 'kamtib' || Auth::user()->role == 'pusat')
                     <li>
                         <a href="{{ route('pelanggaran.santri.index') }}">
                             <i class="bx bx-dislike icon nav-icon"></i>

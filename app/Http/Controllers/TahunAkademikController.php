@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\TahunAkademik;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class TahunAkademikController extends Controller
 {
@@ -27,10 +28,11 @@ class TahunAkademikController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'tahun' => 'required|numeric',
+            'tahun' => 'required|numeric|unique:tahun_akademiks,tahun',
         ], [
             'tahun.required' => 'Tahun harus diisi',
             'tahun.numeric' => 'Tahun harus berupa angka',
+            'tahun.unique' => 'Tahun akademik sudah ada',
         ]);
         try {
             $semester = ['Ganjil', 'Genap'];
@@ -52,17 +54,19 @@ class TahunAkademikController extends Controller
     public function update(Request $request, TahunAkademik $tahun)
     {
         $validated = $request->validate([
-            'tahun' => 'required|numeric',
-            'semester' => 'required|numeric|in:1,2',
+            'tahun' => [
+                'required',
+                'numeric',
+                Rule::unique('tahun_akademiks', 'tahun')->where(fn ($query) => $query->where('tahun', '!=', $tahun->tahun)),
+            ],
         ], [
             'tahun.required' => 'Tahun harus diisi',
             'tahun.numeric' => 'Tahun harus berupa angka',
-            'semester.required' => 'Semester harus diisi',
-            'semester.numeric' => 'Semester harus berupa angka',
-            'semester.in' => 'Semester antara 1 atau 2',
+            'tahun.unique' => 'Tahun akademik sudah ada',
         ]);
         try {
-            $tahun->update($validated);
+            // Semester Ganjil dan Genap selalu berbagi tahun yang sama.
+            $this->model->where('tahun', $tahun->tahun)->update(['tahun' => $validated['tahun']]);
             return redirect()->back()->with('success', 'Tahun Akademik berhasil diubah');
         } catch (\Throwable $th) {
             return redirect()->back()->with('error', 'Tahun Akademik gagal diubah');

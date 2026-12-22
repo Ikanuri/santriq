@@ -30,7 +30,7 @@ class SantriController extends Controller
     {
         $validated = $request->validate([
             'kamar_id' => 'required|exists:App\Models\Kamar,id',
-            'nomor_kamar' => 'required|numeric',
+            'nomor_kamar' => ['required', 'integer', 'min:1', 'max:' . (Kamar::find($request->kamar_id)?->jumlah_kamar ?? 0)],
             'nama' => 'required|string|min:5',
             'alamat' => 'required|string',
             'tempat_lahir' => 'required|string',
@@ -39,7 +39,9 @@ class SantriController extends Controller
             'kamar_id.required' => 'Kamar harus diisi',
             'kamar_id.exists' => 'Kamar tidak ditemukan',
             'nomor_kamar.required' => 'Nomor kamar harus diisi',
-            'nomor_kamar.numeric' => 'Nomor kamar harus berupa angka',
+            'nomor_kamar.integer' => 'Nomor kamar harus berupa angka',
+            'nomor_kamar.min' => 'Nomor kamar minimal 1',
+            'nomor_kamar.max' => 'Nomor kamar melebihi jumlah kamar di rayon ini',
             'nama.required' => 'Nama harus diisi',
             'nama.string' => 'Nama harus berupa huruf',
             'nama.min' => 'Nama minimal 5 karakter',
@@ -66,7 +68,7 @@ class SantriController extends Controller
     {
         $validated = $request->validate([
             'kamar_id' => 'required|exists:App\Models\Kamar,id',
-            'nomor_kamar' => 'required|numeric',
+            'nomor_kamar' => ['required', 'integer', 'min:1', 'max:' . (Kamar::find($request->kamar_id)?->jumlah_kamar ?? 0)],
             'nama' => 'required|string|min:5',
             'alamat' => 'required|string',
             'tempat_lahir' => 'required|string',
@@ -75,7 +77,9 @@ class SantriController extends Controller
             'kamar_id.required' => 'Kamar harus diisi',
             'kamar_id.exists' => 'Kamar tidak ditemukan',
             'nomor_kamar.required' => 'Nomor kamar harus diisi',
-            'nomor_kamar.numeric' => 'Nomor kamar harus berupa angka',
+            'nomor_kamar.integer' => 'Nomor kamar harus berupa angka',
+            'nomor_kamar.min' => 'Nomor kamar minimal 1',
+            'nomor_kamar.max' => 'Nomor kamar melebihi jumlah kamar di rayon ini',
             'nama.required' => 'Nama harus diisi',
             'nama.string' => 'Nama harus berupa huruf',
             'nama.min' => 'Nama minimal 5 karakter',

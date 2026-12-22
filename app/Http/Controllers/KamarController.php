@@ -50,7 +50,7 @@ class KamarController extends Controller
             'rayon_kamar_id' => [
                 'required',
                 'exists:App\Models\RayonKamar,id',
-                Rule::unique('rayon_kamars', 'id')->ignoreModel(RayonKamar::find($request->rayon_kamar_id)),
+                Rule::unique('kamars', 'rayon_kamar_id')->ignore($kamar->id),
             ],
         ], [
             'rayon_kamar_id.exists' => 'Rayon tidak ditemukan',

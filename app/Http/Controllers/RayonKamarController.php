@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\RayonKamar;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class RayonKamarController extends Controller
 {
@@ -20,7 +21,10 @@ class RayonKamarController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nama' => 'required',
+            'nama' => 'required|unique:rayon_kamars,nama',
+        ], [
+            'nama.required' => 'Nama rayon harus diisi',
+            'nama.unique' => 'Nama rayon sudah ada',
         ]);
         try {
             $this->model->create($validated);
@@ -32,7 +36,10 @@ class RayonKamarController extends Controller
     public function update(Request $request, RayonKamar $rayon)
     {
         $validated = $request->validate([
-            'nama' => 'required',
+            'nama' => ['required', Rule::unique('rayon_kamars', 'nama')->ignore($rayon->id)],
+        ], [
+            'nama.required' => 'Nama rayon harus diisi',
+            'nama.unique' => 'Nama rayon sudah ada',
         ]);
         try {
             $rayon->update($validated);

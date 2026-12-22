@@ -66,6 +66,8 @@ class AbsensiPengajianController extends Controller
      */
     public function update(Request $request, Absensi $absensi)
     {
+        abort_unless($absensi->departemen === 'Pengajian', 404);
+
         $validasi = $request->validate([
             'santri_id' => 'required|exists:santris,id',
             'jml_alpha' => 'required|integer|min:0',
@@ -100,6 +102,8 @@ class AbsensiPengajianController extends Controller
      */
     public function destroy(Absensi $absensi)
     {
+        abort_unless($absensi->departemen === 'Pengajian', 404);
+
         try {
             $absensi->delete();
             return redirect()->back()->with('success', 'Data berhasil dihapus');

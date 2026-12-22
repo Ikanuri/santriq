@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -42,10 +44,20 @@ class AuthController extends Controller
         ]);
         $credentials = $request->only('email', 'password');
         $remember = $request->filled('remember');
+        // Maksimal 5 percobaan gagal per menit untuk tiap kombinasi email dan IP.
+        $key = 'login:' . Str::transliterate(Str::lower($request->input('email'))) . '|' . $request->ip();
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            $detik = RateLimiter::availableIn($key);
+            return back()->withInput($request->only('email'))
+                ->withErrors(['email' => "Terlalu banyak percobaan login. Coba lagi dalam {$detik} detik."]);
+        }
         if (Auth::attempt($credentials, $remember)) {
+            RateLimiter::clear($key);
+            $request->session()->regenerate();
             return redirect()->intended('home')->with('success', 'Login successful.');
         }
-        return back()->withErrors(['email' => 'Invalid credentials or too many login attempts.']);
+        RateLimiter::hit($key, 60);
+        return back()->withInput($request->only('email'))->withErrors(['email' => 'Invalid credentials or too many login attempts.']);
     }
     public function logout(Request $request)
     {

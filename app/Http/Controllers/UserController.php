@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
@@ -32,7 +33,7 @@ class UserController extends Controller
             'name' => 'required',
             'email' => 'required|email|unique:users',
             'password' => 'required|min:8',
-            'role' => 'required',
+            'role' => ['required', Rule::in(['pusat', 'diniyah', 'pengajian', 'kamtib'])],
         ], [
             'name.required' => 'Nama tidak boleh kosong',
             'email.required' => 'Email tidak boleh kosong',
@@ -41,6 +42,7 @@ class UserController extends Controller
             'password.required' => 'Password tidak boleh kosong',
             'password.min' => 'Password minimal 8 karakter',
             'role.required' => 'Role tidak boleh kosong',
+            'role.in' => 'Role tidak valid',
         ]);
         try {
             $this->user->create($validated);
@@ -59,7 +61,7 @@ class UserController extends Controller
             'name' => 'required',
             'email' => 'required|email|unique:users,email,' . $user->id,
             'password' => 'nullable|min:8',
-            'role' => 'required',
+            'role' => ['required', Rule::in(['pusat', 'diniyah', 'pengajian', 'kamtib'])],
         ], [
             'name.required' => 'Nama tidak boleh kosong',
             'email.required' => 'Email tidak boleh kosong',
@@ -68,7 +70,16 @@ class UserController extends Controller
             'password.required' => 'Password tidak boleh kosong',
             'password.min' => 'Password minimal 8 karakter',
             'role.required' => 'Role tidak boleh kosong',
+            'role.in' => 'Role tidak valid',
         ]);
+        // Password kosong berarti password lama tetap dipakai.
+        if (empty($validated['password'])) {
+            unset($validated['password']);
+        }
+        // Cegah admin kehilangan akses karena mengubah role sendiri.
+        if ($user->is($request->user()) && $validated['role'] !== $user->role) {
+            return redirect()->back()->with('error', 'Anda tidak bisa mengubah role akun sendiri');
+        }
         try {
             $user->update($validated);
             return redirect()->back()->with('success', 'Data berhasil diupdate');

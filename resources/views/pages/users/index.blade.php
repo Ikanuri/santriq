@@ -50,7 +50,7 @@
                                             class="form-control @error('role') is-invalid @enderror">
                                             <option value="" selected disabled>Pilih Role</option>
                                             <option value="pusat">Pusat</option>
-                                            <option value="kantib">Kantib</option>
+                                            <option value="kamtib">Kamtib</option>
                                             <option value="diniyah">Diniyah</option>
                                             <option value="pengajian">Pengajian</option>
                                         </select>
@@ -135,7 +135,7 @@
                                                     <label for="password">Password</label>
                                                     <input type="password" name="password" id="password"
                                                         class="form-control @error('password') is-invalid @enderror"
-                                                        required>
+                                                        placeholder="Kosongkan jika tidak diganti">
                                                     @error('password')
                                                         <div class="invalid-feedback">{{ $message }}</div>
                                                     @enderror
@@ -147,8 +147,8 @@
                                                         <option value="" selected disabled>Pilih Role</option>
                                                         <option value="pusat"
                                                             {{ $user->role == 'pusat' ? 'selected' : '' }}>Pusat</option>
-                                                        <option value="kantib"
-                                                            {{ $user->role == 'kantib' ? 'selected' : '' }}>Kantib</option>
+                                                        <option value="kamtib"
+                                                            {{ $user->role == 'kamtib' ? 'selected' : '' }}>Kamtib</option>
                                                         <option value="diniyah"
                                                             {{ $user->role == 'diniyah' ? 'selected' : '' }}>Diniyah
                                                         </option>
