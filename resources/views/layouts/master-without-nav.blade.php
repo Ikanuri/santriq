@@ -20,6 +20,7 @@
 
     <!-- vendor-scripts -->
     @include('layouts.vendor-scripts')
+    @yield('scripts')
 
 </body>
 
