@@ -50,8 +50,12 @@ class AbsensiPengajianController extends Controller
             'jml_izin.min' => 'Jumlah Izin tidak boleh kurang dari 0',
             'jml_hadir.min' => 'Jumlah Hadir tidak boleh kurang dari 0',
         ]);
+        $tahun = TahunAkademik::where('status', true)->first();
+        if (! $tahun) {
+            return redirect()->back()->with('error', 'Belum ada tahun akademik yang aktif');
+        }
         try {
-            $validasi['tahun_akademik_id'] = TahunAkademik::where('status', 'aktif')->first()->id;
+            $validasi['tahun_akademik_id'] = $tahun->id;
             $validasi['departemen'] = 'Pengajian';
             $this->model->create($validasi);
             return redirect()->back()->with('success', 'Data berhasil ditambahkan');

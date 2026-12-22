@@ -129,9 +129,11 @@ class MainFlowTest extends TestCase
         // Tanpa tahun akademik aktif, pengguna mendapat pesan gagal, bukan dump error.
         $this->post("/absensi/$role/store", $data)->assertSessionHas('error');
 
-        TahunAkademik::create(['tahun' => 2026, 'semester' => 'Ganjil', 'status' => true]);
+        TahunAkademik::create(['tahun' => 2025, 'semester' => 'Genap']);
+        $aktif = TahunAkademik::create(['tahun' => 2026, 'semester' => 'Ganjil', 'status' => true]);
         $this->post("/absensi/$role/store", $data)->assertSessionHas('success');
         $absensi = Absensi::sole();
+        $this->assertSame($aktif->id, (int) $absensi->tahun_akademik_id);
         $this->assertSame($departemen, $absensi->departemen);
 
         $this->put("/absensi/$role/{$absensi->id}/update", ['jml_hadir' => 12] + $data)->assertSessionHas('success');
