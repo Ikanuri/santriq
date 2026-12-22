@@ -56,7 +56,6 @@ class AbsensiDiniyahController extends Controller
             $this->model->create($validasi);
             return redirect()->back()->with('success', 'Data berhasil ditambahkan');
         } catch (\Throwable $th) {
-            dd($th->getMessage());
             return redirect()->back()->with('error', 'Data gagal ditambahkan');
         }
     }
